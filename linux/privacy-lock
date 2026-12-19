@@ -81,6 +81,7 @@ INSTALLED_FILES = [
     "/usr/local/libexec/privacy-lock-pin-check",
     "/usr/local/bin/privacy-lock-tray",
     "/usr/share/polkit-1/actions/io.github.saiftherehman.privacylock.policy",
+    "/usr/share/polkit-1/actions/io.github.privacylock.policy",  # name used by early copies
     "/etc/systemd/system/privacy-lock-boot.service",
     "/etc/systemd/system/privacy-lock-login.service",
     "/etc/systemd/user/privacy-lock-tray.service",
