@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 (2026-12-19)
+
+- Linux: the installer and "Turn off" also remove the polkit file under its
+  early name (`io.github.privacylock.policy`), so an upgraded machine does
+  not keep two policies for the same helpers.
+
 ## 1.1.0 (2026-12-19)
 
 - Added a logo (`common/icons/privacy-lock-symbolic.svg`): a padlock with a
