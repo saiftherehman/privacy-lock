@@ -34,9 +34,8 @@ chown root:wheel "$DIR"
 chmod 755 "$DIR"
 install -o root -g wheel -m 0644 privacy_lock_*.py ../common/privacy_lock_*.py "$DIR/"
 [ -x "$DIR/venv/bin/python3" ] || "$PY" -m venv "$DIR/venv"
-"$DIR/venv/bin/python3" -m pip install --quiet --disable-pip-version-check --upgrade \
-    pystray pillow pyobjc-core pyobjc-framework-Cocoa pyobjc-framework-Quartz \
-    pyobjc-framework-OpenDirectory
+"$DIR/venv/bin/python3" -m pip install --quiet --disable-pip-version-check \
+    --only-binary :all: -r requirements.txt
 chown -R root:wheel "$DIR"
 chmod -R go-w "$DIR"
 mkdir -p "$DIR/data"
@@ -56,7 +55,7 @@ install -o root -g wheel -m 0644 io.github.saiftherehman.privacylock.menu.plist 
 
 # ---- start
 launchctl bootstrap system /Library/LaunchDaemons/io.github.saiftherehman.privacylock.daemon.plist
-for i in 1 2 3 4 5 6 7 8 9 10; do [ -S /var/run/privacy-lock.sock ] && break; sleep 1; done
+for _ in 1 2 3 4 5 6 7 8 9 10; do [ -S /var/run/privacy-lock.sock ] && break; sleep 1; done
 [ "$CONSOLE_UID" != 0 ] && launchctl bootstrap "gui/$CONSOLE_UID" /Library/LaunchAgents/io.github.saiftherehman.privacylock.menu.plist || true
 
 echo "Installed."

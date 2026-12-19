@@ -1,5 +1,7 @@
 # Camera & Mic Lock (privacy-lock)
 
+<img src="common/icons/privacy-lock-symbolic.svg" alt="Camera & Mic Lock logo: a padlock with a camera lens for a keyhole" width="64">
+
 [![tests](https://github.com/saiftherehman/privacy-lock/actions/workflows/tests.yml/badge.svg)](https://github.com/saiftherehman/privacy-lock/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -13,10 +15,10 @@ them starting the camera or mic; macOS allows nothing stronger.)
 
 | Platform | Status |
 |---|---|
-| Linux, Ubuntu / GNOME | ✅ Available, tested on Ubuntu 26.04 (GNOME 50, Wayland) |
-| Linux, other distributions and desktops | 🔶 Supported, not yet tested: Debian, Fedora, Arch, openSUSE; GNOME, KDE, XFCE, Cinnamon, MATE; PipeWire or PulseAudio; systemd or OpenRC. See [docs/linux.md](docs/linux.md#distribution-support) |
-| Windows 10 / 11 | 🔶 Written, not yet tested on Windows: [docs/windows.md](docs/windows.md) |
-| macOS 12+ | 🔶 Written, not yet tested on a Mac. **Weaker than on Linux and Windows:** macOS only lets it stop apps within moments, not make the devices disappear. See [docs/macos.md](docs/macos.md) |
+| Linux, Ubuntu / GNOME | Available, tested on Ubuntu 26.04 (GNOME 50, Wayland) |
+| Linux, other distributions and desktops | Supported, not yet tested: Debian, Fedora, Arch, openSUSE; GNOME, KDE, XFCE, Cinnamon, MATE; PipeWire or PulseAudio; systemd or OpenRC. See [docs/linux.md](docs/linux.md#distribution-support) |
+| Windows 10 / 11 | Written, not yet tested on Windows: [docs/windows.md](docs/windows.md) |
+| macOS 12+ | Written, not yet tested on a Mac. **Weaker than on Linux and Windows:** macOS only lets it stop apps within moments, not make the devices disappear. See [docs/macos.md](docs/macos.md) |
 
 ---
 
@@ -105,8 +107,11 @@ Click the **lock icon**:
 | **Forgot PIN…** | New PIN twice → computer password, no old PIN. Only while nothing is blocked; otherwise it explains how to get back in. |
 | **Turn off Camera & Mic Lock…** | Computer password + PIN. Unblocks everything, removes the PIN and uninstalls. |
 
-The icon shows the state: open lock (nothing blocked), crossed-out camera,
-crossed-out microphone, or closed lock (both blocked).
+The icon shows the state. On Linux it is the logo: shackle open when nothing
+is blocked, closed when something is. A blocked camera shows a capped lens (a
+solid disc in a thin ring); a blocked microphone shows the three mic slots
+closed into one. On Windows and macOS: open lock,
+crossed-out camera, crossed-out microphone, or closed lock.
 
 If the icon is ever missing, search your apps for **Camera & Mic Lock**.
 
@@ -183,16 +188,27 @@ knows neither the PIN nor the computer password.
 ```text
 privacy-lock/
 ├── README.md
+├── CHANGELOG.md
 ├── LICENSE      MIT license
 ├── SECURITY.md  how to report security problems
 ├── .github/     automatic test run on GitHub
 ├── docs/        design and per-platform documentation
-├── common/      the shared rules and code used by every version
+├── common/      the shared rules and code used by every version, and the logo (icons/)
 ├── linux/       Linux version
-├── windows/     Windows version
-├── macos/       macOS version
+├── windows/     Windows version (requirements.txt: pinned Python packages)
+├── macos/       macOS version (requirements.txt: pinned Python packages)
 └── tests/       unit tests (python3 -m unittest discover tests)
 ```
+
+## Where to change things
+
+| What | Where |
+|---|---|
+| Lock rules (PIN length, lockout, restart behavior) | `docs/design.md` first, then `common/privacy_lock_core.py` with a test |
+| Menu and notification wording (Windows, macOS) | `common/privacy_lock_menu.py` |
+| Menu and notification wording (Linux) | `linux/privacy-lock-tray` |
+| Logo and Linux top-bar icons | `common/icons/` (`privacy-lock-symbolic.svg` is the logo, the others are the four states) |
+| Python package versions (Windows, macOS) | `windows/requirements.txt`, `macos/requirements.txt` (see [docs/development.md](docs/development.md#updating-the-python-packages-windows-and-macos)) |
 
 ## Security
 
