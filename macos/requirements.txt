@@ -1,0 +1,15 @@
+# Exact versions, checked on PyPI 2026-12-19. The installer refuses source
+# builds (--only-binary), so every line needs a wheel for its Python.
+# Apple's /usr/bin/python3 may be 3.9, which newer Pillow and PyObjC dropped.
+pystray==0.19.5
+six==1.17.0
+pillow==13.0.0; python_version >= "3.11"
+pillow==11.3.0; python_version < "3.11"
+pyobjc-core==13.1; python_version >= "3.11"
+pyobjc-framework-Cocoa==13.1; python_version >= "3.11"
+pyobjc-framework-Quartz==13.1; python_version >= "3.11"
+pyobjc-framework-OpenDirectory==13.1; python_version >= "3.11"
+pyobjc-core==11.1; python_version < "3.11"
+pyobjc-framework-Cocoa==11.1; python_version < "3.11"
+pyobjc-framework-Quartz==11.1; python_version < "3.11"
+pyobjc-framework-OpenDirectory==11.1; python_version < "3.11"

@@ -32,21 +32,24 @@ PIN_FILE = "/etc/privacy-lock/pin.json"
 MIN_PIN_LEN = 4
 STATE_FILE = "/run/privacy-lock/state.json"
 BOOT_NOTICE = "/run/privacy-lock/boot-notice.json"
-# Per-login marker (XDG_RUNTIME_DIR is emptied when the user fully logs out),
+# Private to this user, never the shared /tmp.
+RUNTIME_DIR = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+# Per-login marker (RUNTIME_DIR is emptied when the user fully logs out),
 # so the status pops up once per login even if the menu itself restarts.
-LOGIN_MARKER = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"),
-                            "privacy-lock-login-notified")
+LOGIN_MARKER = os.path.join(RUNTIME_DIR, "privacy-lock-login-notified")
 NOTIFIED_FILE = os.path.join(
     os.environ.get("XDG_STATE_HOME", os.path.expanduser("~/.local/state")),
     "privacy-lock", "notified-boot")
 
+ICON_DIR = "/usr/local/share/privacy-lock"
+LOGO = f"{ICON_DIR}/privacy-lock-symbolic.svg"
 NAMES = {"camera": "Camera", "mic": "Microphone"}
 ICONS = {
     # (camera blocked, mic blocked) -> top-bar icon
-    (False, False): "changes-allow-symbolic",
-    (True, False): "camera-disabled-symbolic",
-    (False, True): "microphone-disabled-symbolic",
-    (True, True): "changes-prevent-symbolic",
+    (False, False): f"{ICON_DIR}/privacy-lock-open-symbolic.svg",
+    (True, False): f"{ICON_DIR}/privacy-lock-camera-symbolic.svg",
+    (False, True): f"{ICON_DIR}/privacy-lock-mic-symbolic.svg",
+    (True, True): f"{ICON_DIR}/privacy-lock-blocked-symbolic.svg",
 }
 
 
@@ -422,8 +425,8 @@ class Tray:
         dlg.run()
         dlg.destroy()
 
-    def notify(self, title, body, icon="changes-prevent-symbolic"):
-        n = Notify.Notification.new(title, body, icon)
+    def notify(self, title, body):
+        n = Notify.Notification.new(title, body, LOGO)
         try:
             n.show()
         except GLib.Error:
@@ -445,7 +448,7 @@ def main():
         supervise()
         return
     # Only one tray per session.
-    lock_path = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "privacy-lock-tray.lock")
+    lock_path = os.path.join(RUNTIME_DIR, "privacy-lock-tray.lock")
     lock = open(lock_path, "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

@@ -51,7 +51,7 @@ if (-not (Test-Path (Join-Path $dir "venv\Scripts\python.exe"))) {
 }
 $venvPy = Join-Path $dir "venv\Scripts\python.exe"
 $venvPyw = Join-Path $dir "venv\Scripts\pythonw.exe"
-& $venvPy -m pip install --quiet --disable-pip-version-check --upgrade pywin32 pystray pillow
+& $venvPy -m pip install --quiet --disable-pip-version-check --only-binary :all: -r (Join-Path $src "requirements.txt")
 if ($LASTEXITCODE -ne 0) { Write-Host "Installing the Python packages failed."; exit 1 }
 
 # ---- data folders: private (SYSTEM + Administrators) and public (everyone may read)

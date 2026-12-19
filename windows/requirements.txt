@@ -1,0 +1,7 @@
+# Exact versions, checked on PyPI 2026-12-19. The installer refuses source
+# builds (--only-binary), so every line needs a wheel for its Python.
+pystray==0.19.5
+six==1.17.0
+pywin32==312
+pillow==13.0.0; python_version >= "3.11"
+pillow==12.3.0; python_version < "3.11"
