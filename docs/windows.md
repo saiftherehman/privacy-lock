@@ -15,7 +15,8 @@ it can be called working.
   The installer refuses a per-user Python: a program running as you could
   change it, and with it the lock.
 - The installer adds `pywin32`, `pystray` and `pillow` to its own virtual
-  environment.
+  environment, at the exact versions in `windows/requirements.txt` and from
+  prebuilt wheels only.
 
 ## Install
 

@@ -111,12 +111,12 @@ The installer runs the check and shows the same warning.
 
 | Action | Computer password | PIN |
 |---|---|---|
-| Block | ✔ | ✔ (not during the wrong-PIN lockout, §2) |
-| Unblock | ✔ | ✔ |
-| Set up PIN | ✔ (every time, never remembered) | new ×2 |
-| Change PIN | ✔ | old, then new ×2 |
-| Forgot PIN (nothing blocked) | ✔ | new ×2 |
-| Turn off | ✔ | ✔ |
+| Block | Yes | Yes (not during the wrong-PIN lockout, §2) |
+| Unblock | Yes | Yes |
+| Set up PIN | Yes (every time, never remembered) | new twice |
+| Change PIN | Yes | old, then new twice |
+| Forgot PIN (nothing blocked) | Yes | new twice |
+| Turn off | Yes | Yes |
 
 The operating system checks the password, never the tool:
 
@@ -150,7 +150,7 @@ state, uninstall every component, and notify the user. Refused while a
      computer to unblock the rest" if any `restart` block exists;
      **Change PIN…**; **Forgot PIN…**; **Turn off Camera & Mic Lock…**.
 - **Forgot PIN dialog:** while something is blocked, it only explains the
-  way back in (the refusal text in §4); otherwise new PIN ×2, then the
+  way back in (the refusal text in §4); otherwise new PIN twice, then the
   computer password.
 - **Block dialog:** "How should the … be unblocked later?" with the two modes.
 - **Notifications:**

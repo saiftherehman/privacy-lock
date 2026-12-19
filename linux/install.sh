@@ -54,6 +54,7 @@ ln -sf /usr/local/sbin/privacy-lock /usr/local/bin/privacy-lock
 
 install -o root -g root -m 0644 io.github.saiftherehman.privacylock.policy -D /usr/share/polkit-1/actions/io.github.saiftherehman.privacylock.policy
 install -o root -g root -m 0644 privacy-lock-tray.desktop    -D /usr/share/applications/privacy-lock-tray.desktop
+install -o root -g root -m 0644 -D -t /usr/local/share/privacy-lock ../common/icons/*.svg
 
 if [ "$init" = systemd ]; then
     install -o root -g root -m 0644 privacy-lock-boot.service    /etc/systemd/system/

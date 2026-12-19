@@ -516,7 +516,8 @@ class LinuxPlatform(core.Platform):
 
     # -- turn off
     def uninstall(self):
-        for path in (CONF_DIR, RUN_DIR, VAR_DIR, "/usr/local/lib/privacy-lock"):
+        for path in (CONF_DIR, RUN_DIR, VAR_DIR, "/usr/local/lib/privacy-lock",
+                     "/usr/local/share/privacy-lock"):
             shutil.rmtree(path, ignore_errors=True)
         systemd = has_systemd()
         if systemd:

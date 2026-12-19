@@ -37,6 +37,7 @@ Cinnamon and MATE show the icon natively.
 | `privacy-lock-tray` | `/usr/local/bin/` | user | Indicator, dialogs, notifications (no privileges) |
 | `privacy-lock-tray.service` | `/etc/systemd/user/` | user service | Starts indicator at login, `Restart=always`, enabled `--global` |
 | `privacy-lock-tray.desktop` | `/usr/share/applications/` | | App-launcher entry; on OpenRC also `/etc/xdg/autostart/` with `--supervise` |
+| `../common/icons/*.svg` | `/usr/local/share/privacy-lock/` | | Logo (app-launcher entry, notifications) and the four top-bar state icons |
 | `privacy-lock-boot.service` | `/etc/systemd/system/` | root, once per boot | Re-applies last session's blocks until login |
 | `privacy-lock-login.service` | `/etc/systemd/system/` | root, until first login | Lifts those blocks at the first local login, writes the notice |
 | `privacy-lock-boot.openrc`, `privacy-lock-login.openrc` | `/etc/init.d/` | root | The same two services for OpenRC (runlevels `boot` and `default`) |
@@ -146,13 +147,13 @@ The engine enforces the split too: `--gui` may only block / unblock;
 
 | Area | Status | Notes |
 |---|---|---|
-| Ubuntu 26.04 GNOME Wayland | ✅ tested | Reference platform |
-| Other Ubuntu flavours, Debian, Mint, Pop!_OS | 🔶 expected to work | Same paths and packages |
-| Fedora | 🔶 untested | GDM config at `/etc/gdm/custom.conf` (handled). Falls back to `AppIndicator3` if Ayatana is missing. Check that SELinux allows the `/run/modprobe.d` writes and the pkexec helpers. |
-| Arch / Manjaro, openSUSE | 🔶 untested | `install.sh` lists the packages. openSUSE's polkit defaults may be stricter. |
-| KDE Plasma, XFCE, LXQt, Cinnamon, MATE | 🔶 untested | Tray works natively. Screen-unlock notice listens for `ActiveChanged` from every screensaver interface (`org.gnome`, `org.freedesktop`, `org.cinnamon`, `org.mate`). |
-| PulseAudio instead of PipeWire | 🔶 untested | Restarts `pulseaudio.service`, or ends the process for autospawn. |
-| OpenRC + elogind (Gentoo, Artix, Alpine) | 🔶 untested | `install.sh` installs the init scripts in `/etc/init.d` and the menu as an autostart entry that restarts itself (`--supervise`). |
-| runit, s6, other init systems (Void, ...) | ❌ not supported | `install.sh` stops with a message. The engine itself works; only the two boot services are missing. |
-| MIPI / IPU6 cameras (many 2022+ Intel laptops) | 🔶 untested | Their `/dev/video*`, `/dev/media*` and `/dev/v4l-subdev*` nodes are blocked like any camera. Only `uvcvideo` is unloaded; the IPU driver stays loaded. |
-| Bluetooth headset mics | ❌ out of scope | Routed through BlueZ / PipeWire, not ALSA capture nodes. |
+| Ubuntu 26.04 GNOME Wayland | Tested | Reference platform |
+| Other Ubuntu flavours, Debian, Mint, Pop!_OS | Expected to work | Same paths and packages |
+| Fedora | Untested | GDM config at `/etc/gdm/custom.conf` (handled). Falls back to `AppIndicator3` if Ayatana is missing. Check that SELinux allows the `/run/modprobe.d` writes and the pkexec helpers. |
+| Arch / Manjaro, openSUSE | Untested | `install.sh` lists the packages. openSUSE's polkit defaults may be stricter. |
+| KDE Plasma, XFCE, LXQt, Cinnamon, MATE | Untested | Tray works natively. Screen-unlock notice listens for `ActiveChanged` from every screensaver interface (`org.gnome`, `org.freedesktop`, `org.cinnamon`, `org.mate`). |
+| PulseAudio instead of PipeWire | Untested | Restarts `pulseaudio.service`, or ends the process for autospawn. |
+| OpenRC + elogind (Gentoo, Artix, Alpine) | Untested | `install.sh` installs the init scripts in `/etc/init.d` and the menu as an autostart entry that restarts itself (`--supervise`). |
+| runit, s6, other init systems (Void, ...) | Not supported | `install.sh` stops with a message. The engine itself works; only the two boot services are missing. |
+| MIPI / IPU6 cameras (many 2022+ Intel laptops) | Untested | Their `/dev/video*`, `/dev/media*` and `/dev/v4l-subdev*` nodes are blocked like any camera. Only `uvcvideo` is unloaded; the IPU driver stays loaded. |
+| Bluetooth headset mics | Out of scope | Routed through BlueZ / PipeWire, not ALSA capture nodes. |

@@ -36,7 +36,9 @@ for the hard block Linux and Windows give.
   Line Tools the first time). Homebrew or python.org Python is refused,
   because the user can change it without the admin password.
 - The installer adds `pystray`, `pillow` and PyObjC (Cocoa, Quartz,
-  OpenDirectory) to its own virtual environment.
+  OpenDirectory) to its own virtual environment, at the exact versions in
+  `macos/requirements.txt` and from prebuilt wheels only. Python 3.9 and 3.10
+  get older Pillow and PyObjC releases, the last ones built for them.
 
 ## Install
 
